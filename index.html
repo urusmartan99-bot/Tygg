@@ -1,0 +1,95 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111">
+<title>ROOM — пространство</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#111}
+body{margin:0;background:#111;color:#f4f1eb;font-family:Arial,Helvetica,sans-serif}
+nav{position:fixed;z-index:10;top:0;left:0;right:0;padding:22px 6vw;display:flex;justify-content:space-between;align-items:center;color:#fff;mix-blend-mode:difference;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.brand{font-weight:800;font-size:17px;letter-spacing:.12em}
+.navright{opacity:.8}
+main{height:500vh}
+.stage{height:100vh;position:sticky;top:0;overflow:hidden;background:#111}
+.photo{position:absolute;inset:0;opacity:0;will-change:transform,opacity;transform:scale(1.12);transition:opacity .12s linear}
+.photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.82)}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),transparent 75%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 55%)}
+.copy{position:absolute;z-index:3;left:8vw;bottom:13vh;max-width:760px;opacity:0;transform:translateY(30px);transition:opacity .25s,transform .25s}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#d9c5a1;margin-bottom:20px}
+h1{font-size:clamp(54px,10vw,140px);line-height:.88;letter-spacing:-.075em;margin:0 0 22px;font-weight:700}
+p{font-size:clamp(15px,1.6vw,20px);line-height:1.5;max-width:510px;color:#e3ded5}
+.counter{position:absolute;z-index:4;right:7vw;bottom:8vh;font-size:12px;letter-spacing:.15em}
+.progress{position:absolute;z-index:5;left:0;bottom:0;height:3px;background:#d5b98c;width:0}
+.hint{position:absolute;z-index:4;right:7vw;top:50%;writing-mode:vertical-rl;font-size:10px;letter-spacing:.2em;color:#fff9}
+@media(max-width:600px){
+nav{padding:18px 6vw}
+.copy{left:7vw;right:7vw;bottom:15vh}
+h1{font-size:clamp(52px,15vw,86px)}
+.photo img{object-position:center}
+.counter{bottom:6vh}
+.hint{right:5vw}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="brand">ROOM / STUDIO</div>
+<div class="navright">SPACE · LIGHT · FORM</div>
+</nav>
+<main id="scroll">
+<section class="stage">
+<div class="photo"><img src="room4176.jpg" alt="Интерьер комнаты"></div>
+<div class="photo"><img src="room4177.jpg" alt="Интерьер комнаты"></div>
+<div class="photo"><img src="room4178.jpg" alt="Интерьер комнаты"></div>
+<div class="copy">
+<div class="eyebrow" id="eyebrow">01 / SPACE</div>
+<h1 id="title">ROOM<br>TO LIVE.</h1>
+<p id="desc">Пространство начинается с деталей. Прокручивай страницу, чтобы увидеть комнату с разных ракурсов.</p>
+</div>
+<div class="counter" id="counter">01 — 03</div>
+<div class="hint">SCROLL TO EXPLORE ↓</div>
+<div class="progress" id="progress"></div>
+</section>
+</main>
+<script>
+const photos=[...document.querySelectorAll('.photo')];
+const copy=document.querySelector('.copy');
+const ey=document.querySelector('#eyebrow');
+const title=document.querySelector('#title');
+const desc=document.querySelector('#desc');
+const counter=document.querySelector('#counter');
+const progress=document.querySelector('#progress');
+const beats=[
+['01 / SPACE','ROOM<br>TO LIVE.','Пространство начинается с деталей. Прокручивай страницу, чтобы увидеть комнату с разных ракурсов.'],
+['02 / DETAILS','LIGHT<br>& TEXTURE.','Свет, фактуры и предметы формируют характер пространства.'],
+['03 / ATMOSPHERE','FEEL<br>AT HOME.','Три кадра. Одно пространство. Твой взгляд задаёт движение.']
+];
+function update(){
+let max=document.documentElement.scrollHeight-innerHeight;
+let p=max?scrollY/max:0;
+let segment=p*2;
+let index=Math.min(2,Math.floor(segment));
+let local=segment-index;
+photos.forEach((el,i)=>{
+let active=i===index;
+el.style.opacity=active?1:0;
+el.style.transform=`scale(${1.12-local*.09})`;
+});
+ey.innerHTML=beats[index][0];
+title.innerHTML=beats[index][1];
+desc.textContent=beats[index][2];
+copy.style.opacity=1;
+copy.style.transform=`translateY(${Math.max(0,24-local*24)}px)`;
+counter.textContent=`0${index+1} — 03`;
+progress.style.width=`${p*100}%`;
+}
+addEventListener('scroll',update,{passive:true});
+addEventListener('resize',update);
+update();
+</script>
+</body>
+</html>
